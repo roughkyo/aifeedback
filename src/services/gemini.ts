@@ -8,9 +8,8 @@ export interface ProcessedFile {
 }
 
 export async function generateRubric(description: string): Promise<Omit<RubricItem, 'id'>[]> {
-  const customKey = localStorage.getItem("CUSTOM_GEMINI_API_KEY");
-  const apiKey = customKey || process.env.GEMINI_API_KEY;
-  if (!apiKey) throw new Error("API Key is missing");
+  const apiKey = localStorage.getItem("CUSTOM_GEMINI_API_KEY")?.trim();
+  if (!apiKey) throw new Error("Gemini API 키가 설정되지 않았습니다. 화면에서 본인 API 키를 입력해 주세요.");
   
   const ai = new GoogleGenAI({ apiKey });
   const systemInstruction = "당신은 교육 평가 전문가입니다. 주어진 과제 설명을 바탕으로 평가 루브릭(채점 기준표)을 3~5개 항목으로 생성하세요. 각 항목의 만점(maxScore)의 합은 100점이 되도록 하거나 적절히 배분하세요.";
@@ -92,9 +91,8 @@ export async function evaluateBulkAnswers(
   task: Task,
   files: ProcessedFile[]
 ): Promise<Omit<Evaluation, 'id' | 'taskId' | 'createdAt'>[]> {
-  const customKey = localStorage.getItem("CUSTOM_GEMINI_API_KEY");
-  const apiKey = customKey || process.env.GEMINI_API_KEY;
-  if (!apiKey) throw new Error("API Key is missing");
+  const apiKey = localStorage.getItem("CUSTOM_GEMINI_API_KEY")?.trim();
+  if (!apiKey) throw new Error("Gemini API 키가 설정되지 않았습니다. 화면에서 본인 API 키를 입력해 주세요.");
 
   const ai = new GoogleGenAI({ apiKey });
 
